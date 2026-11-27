@@ -6,7 +6,7 @@ const ROOM_RATES = {
 };
 
 // Default Included Perks
-const includedPerks = "Free High-Speed Wi-Fi";
+const includedPerks = "Free High-Speed Wi-Fi & Continental Breakfast Buffet";
 
 // Initialize UI
 document.addEventListener('DOMContentLoaded', () => {
