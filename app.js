@@ -6,7 +6,7 @@ const ROOM_RATES = {
 };
 
 // Default Included Perks
-const includedPerks = "Free High-Speed Wi-Fi & Airport Shuttle Pickup";
+const includedPerks = "Free High-Speed Wi-Fi, Continental Breakfast Buffet & Airport Shuttle Pickup";
 
 // Initialize UI
 document.addEventListener('DOMContentLoaded', () => {
