@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Luxe Hotel - Room Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏨 Grand Luxe Hotel</h1>
+            <p>Simple & Seamless Room Booking System</p>
+        </header>
+
+        <main>
+            <div class="card booking-card">
+                <h2>Reserve Your Stay</h2>
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="guestName">Guest Name</label>
+                        <input type="text" id="guestName" placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roomType">Room Type</label>
+                        <select id="roomType">
+                            <option value="standard">Standard Room - $80 / night</option>
+                            <option value="deluxe">Deluxe Suite - $150 / night</option>
+                            <option value="presidential">Presidential Suite - $300 / night</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkIn">Check-In Date</label>
+                            <input type="date" id="checkIn" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="checkOut">Check-Out Date</label>
+                            <input type="date" id="checkOut" required>
+                        </div>
+                    </div>
+
+                    <div class="perks-box">
+                        <h3>Included Stay Perks:</h3>
+                        <p id="perksList">✨ Free High-Speed Wi-Fi</p>
+                    </div>
+
+                    <button type="submit" class="btn primary-btn">Confirm Reservation</button>
+                </form>
+            </div>
+
+            <!-- Booking Confirmation Modal / Card -->
+            <div id="confirmationCard" class="card confirmation-card hidden">
+                <h2>🎉 Reservation Confirmed!</h2>
+                <div class="summary-details">
+                    <p><strong>Booking ID:</strong> <span id="confBookingId"></span></p>
+                    <p><strong>Guest:</strong> <span id="confGuest"></span></p>
+                    <p><strong>Room:</strong> <span id="confRoom"></span></p>
+                    <p><strong>Duration:</strong> <span id="confNights"></span> night(s)</p>
+                    <p><strong>Total Amount:</strong> <span id="confTotal"></span></p>
+                    <p><strong>Included Perks:</strong> <span id="confPerks"></span></p>
+                </div>
+                <button id="newBookingBtn" class="btn secondary-btn">Book Another Room</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Grand Luxe Hotel Management System. Built for ASE Project Demo.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

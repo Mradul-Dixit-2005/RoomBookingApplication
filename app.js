@@ -1,0 +1,58 @@
+// Room Rates per night
+const ROOM_RATES = {
+    standard: 80,
+    deluxe: 150,
+    presidential: 300
+};
+
+// Default Included Perks
+const includedPerks = "Free High-Speed Wi-Fi";
+
+// Initialize UI
+document.addEventListener('DOMContentLoaded', () => {
+    const perksElement = document.getElementById('perksList');
+    if (perksElement) {
+        perksElement.textContent = `✨ ${includedPerks}`;
+    }
+
+    const bookingForm = document.getElementById('bookingForm');
+    const confirmationCard = document.getElementById('confirmationCard');
+    const newBookingBtn = document.getElementById('newBookingBtn');
+
+    bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const guestName = document.getElementById('guestName').value.trim();
+        const roomType = document.getElementById('roomType').value;
+        const checkIn = new Date(document.getElementById('checkIn').value);
+        const checkOut = new Date(document.getElementById('checkOut').value);
+
+        if (checkOut <= checkIn) {
+            alert('Check-out date must be after check-in date.');
+            return;
+        }
+
+        const timeDiff = checkOut.getTime() - checkIn.getTime();
+        const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+        const pricePerNight = ROOM_RATES[roomType] || 80;
+        const totalAmount = nights * pricePerNight;
+        const bookingId = "GLH-" + Math.floor(100000 + Math.random() * 900000);
+
+        // Populate Confirmation Card
+        document.getElementById('confBookingId').textContent = bookingId;
+        document.getElementById('confGuest').textContent = guestName;
+        document.getElementById('confRoom').textContent = roomType.toUpperCase();
+        document.getElementById('confNights').textContent = nights;
+        document.getElementById('confTotal').textContent = `$${totalAmount}`;
+        document.getElementById('confPerks').textContent = includedPerks;
+
+        bookingForm.parentElement.classList.add('hidden');
+        confirmationCard.classList.remove('hidden');
+    });
+
+    newBookingBtn.addEventListener('click', () => {
+        bookingForm.reset();
+        bookingForm.parentElement.classList.remove('hidden');
+        confirmationCard.classList.add('hidden');
+    });
+});
